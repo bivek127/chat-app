@@ -1,7 +1,8 @@
 import path from 'path'
 import express from 'express'
-import dotenv from 'dotenv'
+import 'dotenv/config';   // this loads the .env file
 
+console.log('Loaded MONGO_DB_URI:', process.env.MONGO_DB_URI);
 
 import authRouter from './routes/authRouter.js'
 import messageRouter from './routes/messageRouter.js'
@@ -12,10 +13,9 @@ import {app, server} from './socket/socket.js';
 
 const __dirname = path.resolve();
 
-dotenv.config({});
 
 
-const port = process.env.PORT || 5000;
+const port = process.env.PORT || 5001;
 app.use(express.json());
 app.use(cookieParser());
 
